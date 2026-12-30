@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480" role="img" aria-label="La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF50+">
+  <defs>
+    <linearGradient id="bg-ant" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#EFE7DA"/>
+    </linearGradient>
+    <radialGradient id="shadow-ant" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2C2520" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2C2520" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fluid-bottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EBECEE"/>
+      <stop offset="25%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#F7F8FA"/>
+      <stop offset="100%" stop-color="#DCDEE3"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#bg-ant)"/>
+  <ellipse cx="200" cy="422" rx="84" ry="16" fill="url(#shadow-ant)"/>
+  <!-- Angled white shake-fluid cap -->
+  <path d="M168 88 L232 76 L236 138 L164 138 Z" fill="#F8F9FB" stroke="#D5D8DE" stroke-width="1"/>
+  <path d="M174 96 L226 86" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+  <!-- Compact rectangular Anthelios shake bottle -->
+  <rect x="116" y="138" width="168" height="278" rx="18" fill="url(#fluid-bottle)" stroke="#D5D8DE" stroke-width="1"/>
+  <line x1="132" y1="154" x2="132" y2="400" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <!-- Cobalt brand header -->
+  <rect x="128" y="158" width="144" height="32" rx="3" fill="#0072CE"/>
+  <text x="200" y="174" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.4" fill="#FFFFFF">LA ROCHE-POSAY</text>
+  <text x="200" y="185" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="7" letter-spacing="1" fill="#D9EEFF">LABORATOIRE DERMATOLOGIQUE</text>
+  <!-- Anthelios solar-orange accent bar -->
+  <rect x="128" y="202" width="144" height="10" fill="#E87722"/>
+  <text x="200" y="236" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="1" fill="#1F2937">ANTHELIOS</text>
+  <text x="200" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#E87722">UVMUNE 400</text>
+  <!-- SPF 50+ badge -->
+  <rect x="152" y="274" width="96" height="44" rx="6" fill="#E87722"/>
+  <text x="200" y="303" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">50+</text>
+  <text x="200" y="340" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="0.8" fill="#374151">INVISIBLE FLUID</text>
+  <text x="200" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#6B7280">Mexoryl 400 • Netlock Tech</text>
+  <text x="200" y="394" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.5" letter-spacing="0.8" fill="#6B7280">50 ml / 1.7 fl oz</text>
+</svg>

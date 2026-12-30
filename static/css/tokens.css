@@ -1,0 +1,98 @@
+:root {
+  /* Luxury Minimalist Skincare Palette */
+  --bg: #FAF7F2;
+  --cream: #F3EDE4;
+  --beige: #E6DDD0;
+  --card: #FFFFFF;
+  --ink: #1F1A17;
+  --ink-soft: #4A4037;
+  --muted: #766658;
+  --accent: #8C6D46;
+
+  /* Smart Mirror Surface Tokens */
+  --mirror-bg: #14110F;
+  --mirror-surface: #1E1916;
+  --mirror-glass: rgba(20, 17, 15, 0.78);
+  --mirror-border: rgba(250, 247, 242, 0.16);
+  --mirror-ink: #FAF7F2;
+
+  /* Semantic Status Colors */
+  --ok: #2E6F4E;
+  --ok-bright: #4ADE80;
+  --warn: #9A6B2F;
+  --bad: #9E3B33;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Spacing & Geometry */
+  --shell-max: 1200px;
+  --touch-min: 44px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  min-height: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1120px), (orientation: portrait) {
+  :root {
+    --touch-min: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

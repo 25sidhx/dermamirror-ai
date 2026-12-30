@@ -1,0 +1,99 @@
+{
+  "model_name": "convnext_tiny.fb_in22k_ft_in1k",
+  "labels": [
+    "HEALTHY SKIN",
+    "HORMONAL ACNE",
+    "FACE REDNESS",
+    "OILY SKIN",
+    "DRY SKIN"
+  ],
+  "img_size": 224,
+  "imagenet_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "imagenet_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "temperature": 1.7959,
+  "thresholds": [
+    0.25,
+    0.25,
+    0.725,
+    0.25,
+    0.625
+  ],
+  "train_seconds": 248.5,
+  "splits": {
+    "train": 2290,
+    "val": 514,
+    "test": 517
+  },
+  "val_ece_before_cal": 0.0263,
+  "val_ece_after_cal": 0.0146,
+  "test_metrics": {
+    "macro_auroc": 0.9919,
+    "macro_f1": 0.9459,
+    "ece": 0.0124,
+    "per_class": {
+      "HEALTHY SKIN": {
+        "support_obs": 367,
+        "support_pos": 165,
+        "threshold": 0.25,
+        "auroc": 0.9999,
+        "ap": 0.9999,
+        "f1": 0.997,
+        "precision": 1.0,
+        "recall": 0.9939
+      },
+      "HORMONAL ACNE": {
+        "support_obs": 367,
+        "support_pos": 99,
+        "threshold": 0.25,
+        "auroc": 0.9928,
+        "ap": 0.9816,
+        "f1": 0.9307,
+        "precision": 0.9126,
+        "recall": 0.9495
+      },
+      "FACE REDNESS": {
+        "support_obs": 367,
+        "support_pos": 103,
+        "threshold": 0.725,
+        "auroc": 0.9919,
+        "ap": 0.9814,
+        "f1": 0.9268,
+        "precision": 0.9314,
+        "recall": 0.9223
+      },
+      "OILY SKIN": {
+        "support_obs": 150,
+        "support_pos": 100,
+        "threshold": 0.25,
+        "auroc": 0.9962,
+        "ap": 0.9981,
+        "f1": 0.9706,
+        "precision": 0.9519,
+        "recall": 0.99
+      },
+      "DRY SKIN": {
+        "support_obs": 150,
+        "support_pos": 100,
+        "threshold": 0.625,
+        "auroc": 0.9785,
+        "ap": 0.9883,
+        "f1": 0.9043,
+        "precision": 0.9659,
+        "recall": 0.85
+      }
+    }
+  },
+  "onnx_max_abs_diff": 1.430511474609375e-06,
+  "datasets": [
+    "Neperl/skin-disease-acne-rosacea-normal",
+    "Prajantha/skintype2"
+  ]
+}

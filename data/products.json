@@ -1,0 +1,302 @@
+[
+  {
+    "id": "cerave-sa-cleanser",
+    "brand": "CeraVe",
+    "product_name": "Renewing SA Cleanser",
+    "category": "Cleanser",
+    "target_conditions": ["BLACKHEADS", "SEBACEOUS FILAMENTS", "OILY SKIN", "ROUGH TEXTURE ON FACE", "LARGE PORES ON FACE"],
+    "suitable_skin_types": ["oily", "combination", "normal"],
+    "key_ingredients": ["Salicylic Acid (0.5%)", "Ceramides", "Niacinamide", "Hyaluronic Acid"],
+    "benefits": [
+      "Gently exfoliates dead skin cells to clear blackheads and sebaceous filaments",
+      "Unclogs congested pores and smooths uneven facial texture",
+      "Maintains skin barrier hydration with 3 essential ceramides and hyaluronic acid"
+    ],
+    "price_inr": 1350,
+    "budget_tier": "mid",
+    "usage_tip": "Massage gently onto damp skin for 30-60 seconds, then rinse. Use once daily.",
+    "avoid_if": "Very dry or actively peeling skin",
+    "product_url": "https://www.cerave.com/skincare/cleansers/renewing-sa-cleanser",
+    "image_url": "/static/assets/products/cerave-sa-cleanser.jpg"
+  },
+  {
+    "id": "minimalist-salicylic-2",
+    "brand": "Minimalist",
+    "product_name": "Salicylic Acid 2% Face Serum",
+    "category": "Treatment",
+    "target_conditions": ["HORMONAL ACNE", "BLACKHEADS", "SEBACEOUS FILAMENTS", "LARGE PORES ON FACE", "OILY SKIN"],
+    "suitable_skin_types": ["oily", "combination", "acne-prone"],
+    "key_ingredients": ["Salicylic Acid (2% BHA)", "LHA", "Zinc PCA"],
+    "benefits": [
+      "Penetrates deep into pores to dissolve excess sebum and reduce active breakouts",
+      "Visibly minimizes blackheads, whiteheads, and enlarged pore appearance",
+      "Calms excess oil production with Zinc PCA without over-drying"
+    ],
+    "price_inr": 549,
+    "budget_tier": "budget",
+    "usage_tip": "Apply 2-3 drops in PM routine on clean, dry skin before moisturizer.",
+    "avoid_if": "Using other strong exfoliating acids in the same routine",
+    "product_url": "https://beminimalist.co/products/salicylic-acid-2",
+    "image_url": "/static/assets/products/minimalist-salicylic-2.png"
+  },
+  {
+    "id": "minimalist-niacinamide-10",
+    "brand": "Minimalist",
+    "product_name": "Niacinamide 10% + Zinc 1% Serum",
+    "category": "Serum",
+    "target_conditions": ["OILY SKIN", "LARGE PORES ON FACE", "DARK SPOTS ON FACE", "ROUGH TEXTURE ON FACE"],
+    "suitable_skin_types": ["oily", "combination", "normal"],
+    "key_ingredients": ["Niacinamide (10%)", "Zinc PCA (1%)"],
+    "benefits": [
+      "Regulates daily sebum production for a balanced, shine-free finish",
+      "Refines enlarged pores and smooths rough skin texture",
+      "Fades post-blemish marks and strengthens the epidermal barrier"
+    ],
+    "price_inr": 599,
+    "budget_tier": "budget",
+    "usage_tip": "Apply 2-3 drops AM and PM after cleansing to balance sebum and refine pores.",
+    "avoid_if": "Known sensitivity to high-percentage niacinamide",
+    "product_url": "https://beminimalist.co/products/niacinamide-10",
+    "image_url": "/static/assets/products/minimalist-niacinamide-10.svg"
+  },
+  {
+    "id": "ordinary-caffeine-5",
+    "brand": "The Ordinary",
+    "product_name": "Caffeine Solution 5% + EGCG",
+    "category": "Eye Care",
+    "target_conditions": ["DARK CIRCLES ON FACE", "EYE BAGS"],
+    "suitable_skin_types": ["all", "oily", "dry", "combination", "sensitive"],
+    "key_ingredients": ["Caffeine (5%)", "EGCG (Green Tea Polyphenols)"],
+    "benefits": [
+      "Visibly reduces under-eye puffiness and morning eye bags",
+      "Brightens tired-looking under-eye dark circles",
+      "Delivers antioxidant protection with concentrated green tea polyphenols"
+    ],
+    "price_inr": 850,
+    "budget_tier": "mid",
+    "usage_tip": "Pat a small drop gently around the orbital bone AM and PM.",
+    "avoid_if": "Broken or irritated skin around the eyes",
+    "product_url": "https://theordinary.com/en-us/caffeine-solution-5-egcg-eye-serum-100412.html",
+    "image_url": "/static/assets/products/ordinary-caffeine-5.png"
+  },
+  {
+    "id": "minimalist-vitc-10",
+    "brand": "Minimalist",
+    "product_name": "Vitamin C 10% + Acetyl Glucosamine",
+    "category": "Serum",
+    "target_conditions": ["DULL SKIN", "DARK SPOTS ON FACE", "DARK CIRCLES ON FACE"],
+    "suitable_skin_types": ["all", "dry", "combination", "normal"],
+    "key_ingredients": ["Ethyl Ascorbic Acid (10%)", "Acetyl Glucosamine", "Centella"],
+    "benefits": [
+      "Brightens dull complexion and restores natural radiance",
+      "Targets dark spots and uneven pigmentation with stable 10% Vitamin C",
+      "Soothes skin while boosting antioxidant defense against UV stress"
+    ],
+    "price_inr": 699,
+    "budget_tier": "budget",
+    "usage_tip": "Apply 3-4 drops every morning before moisturizer and sunscreen.",
+    "avoid_if": "Layering directly with benzoyl peroxide",
+    "product_url": "https://beminimalist.co/products/vitamin-c-10",
+    "image_url": "/static/assets/products/minimalist-vitc-10.svg"
+  },
+  {
+    "id": "cetaphil-gentle-cleanser",
+    "brand": "Cetaphil",
+    "product_name": "Gentle Skin Cleanser",
+    "category": "Cleanser",
+    "target_conditions": ["DRY SKIN", "FACE REDNESS", "RAZOR BUMPS", "DULL SKIN"],
+    "suitable_skin_types": ["dry", "sensitive", "normal", "combination"],
+    "key_ingredients": ["Niacinamide", "Panthenol (Pro-Vitamin B5)", "Glycerin"],
+    "benefits": [
+      "Cleanses impurities without stripping natural moisture or disrupting pH",
+      "Calms visible redness and post-shave sensitivity with Panthenol and Niacinamide",
+      "Leaves dry and sensitive skin soft, hydrated, and comfortable"
+    ],
+    "price_inr": 399,
+    "budget_tier": "budget",
+    "usage_tip": "Use AM and PM with lukewarm water; soap-free formula protects the skin barrier.",
+    "avoid_if": "None (fragrance-free, non-comedogenic)",
+    "product_url": "https://www.cetaphil.in/cleansers/gentle-skin-cleanser",
+    "image_url": "/static/assets/products/cetaphil-gentle-cleanser.png"
+  },
+  {
+    "id": "cerave-moisturizing-cream",
+    "brand": "CeraVe",
+    "product_name": "Moisturizing Cream (Ceramides + HA)",
+    "category": "Moisturizer",
+    "target_conditions": ["DRY SKIN", "ROUGH TEXTURE ON FACE", "FACE REDNESS"],
+    "suitable_skin_types": ["dry", "sensitive", "normal"],
+    "key_ingredients": ["Ceramides 1, 3, 6-II", "Hyaluronic Acid", "MVE Technology"],
+    "benefits": [
+      "Restores compromised skin barrier with three skin-identical ceramides",
+      "Provides 24-hour sustained hydration via slow-release MVE technology",
+      "Softens flaky, rough patches and comforts redness-prone dry skin"
+    ],
+    "price_inr": 1499,
+    "budget_tier": "mid",
+    "usage_tip": "Apply generously on slightly damp skin AM and PM to lock in hydration.",
+    "avoid_if": "Very oily, congestion-prone skin (prefer a gel lotion instead)",
+    "product_url": "https://www.cerave.com/skincare/moisturizers/moisturizing-cream",
+    "image_url": "/static/assets/products/cerave-moisturizing-cream.jpg"
+  },
+  {
+    "id": "neutrogena-hydro-boost",
+    "brand": "Neutrogena",
+    "product_name": "Hydro Boost Water Gel",
+    "category": "Moisturizer",
+    "target_conditions": ["OILY SKIN", "DULL SKIN", "DRY SKIN"],
+    "suitable_skin_types": ["oily", "combination", "normal"],
+    "key_ingredients": ["Hyaluronic Acid", "Glycerin"],
+    "benefits": [
+      "Delivers weightless, oil-free hydration that absorbs cleanly",
+      "Plumps dehydrated skin cells with purified Hyaluronic Acid",
+      "Revives dullness without clogging pores or leaving greasy residue"
+    ],
+    "price_inr": 950,
+    "budget_tier": "mid",
+    "usage_tip": "Apply a pea-sized amount AM and PM for oil-free hydration.",
+    "avoid_if": "Sensitivity to light fragrance",
+    "product_url": "https://www.neutrogena.in/face/moisturizers/hydro-boost-water-gel",
+    "image_url": "/static/assets/products/neutrogena-hydro-boost.png"
+  },
+  {
+    "id": "ordinary-retinol-05",
+    "brand": "The Ordinary",
+    "product_name": "Retinol 0.5% in Squalane",
+    "category": "Treatment",
+    "target_conditions": ["FOREHEAD WRINKLES", "UNDER-EYE WRINKLES", "ROUGH TEXTURE ON FACE", "DARK SPOTS ON FACE"],
+    "suitable_skin_types": ["normal", "dry", "combination"],
+    "key_ingredients": ["Retinol (0.5%)", "Squalane"],
+    "benefits": [
+      "Smooths forehead fine lines and crow's feet by accelerating cell turnover",
+      "Refines uneven skin texture and improves firmness overnight",
+      "Buffers potential retinoid dryness with nourishing plant-derived Squalane"
+    ],
+    "price_inr": 900,
+    "budget_tier": "mid",
+    "usage_tip": "Use 2-3 nights per week in PM only. Always wear SPF 50+ the next morning.",
+    "avoid_if": "Pregnancy, breastfeeding, or compromised skin barrier",
+    "product_url": "https://theordinary.com/en-us/retinol-05-in-squalane-serum-100440.html",
+    "image_url": "/static/assets/products/ordinary-retinol-05.png"
+  },
+  {
+    "id": "laroche-cicaplast-b5",
+    "brand": "La Roche-Posay",
+    "product_name": "Cicaplast Baume B5+",
+    "category": "Moisturizer",
+    "target_conditions": ["FACE REDNESS", "DRY SKIN", "RAZOR BUMPS"],
+    "suitable_skin_types": ["sensitive", "dry", "normal", "combination"],
+    "key_ingredients": ["Panthenol (5%)", "Madecassoside", "Tribioma", "Zinc"],
+    "benefits": [
+      "Rapidly calms facial redness, irritation, and post-shave razor bumps",
+      "Accelerates epidermal barrier recovery with 5% Panthenol and Madecassoside",
+      "Rebalances the skin microbiome with prebiotic Tribioma complex"
+    ],
+    "price_inr": 1850,
+    "budget_tier": "premium",
+    "usage_tip": "Apply a thin layer on irritated, red, or post-shave areas in the evening.",
+    "avoid_if": "None (dermatologist-tested for sensitive skin)",
+    "product_url": "https://www.laroche-posay.us/our-products/body/body-lotion/cicaplast-balm-b5-for-dry-skin-irritations-3606000437449.html",
+    "image_url": "/static/assets/products/laroche-cicaplast-b5.svg"
+  },
+  {
+    "id": "minimalist-azelaic-10",
+    "brand": "Minimalist",
+    "product_name": "Azelaic Acid 10% + Propolis",
+    "category": "Serum",
+    "target_conditions": ["FACE REDNESS", "HORMONAL ACNE", "DARK SPOTS ON FACE", "RAZOR BUMPS"],
+    "suitable_skin_types": ["sensitive", "oily", "combination", "normal"],
+    "key_ingredients": ["Azelaic Acid (10%)", "Propolis Extract", "Allantoin"],
+    "benefits": [
+      "Reduces diffuse facial redness and calms reactive blemishes",
+      "Fades stubborn post-acne hyperpigmentation and dark spots",
+      "Soothes ingrown hairs and razor bumps with Propolis and Allantoin"
+    ],
+    "price_inr": 649,
+    "budget_tier": "budget",
+    "usage_tip": "Apply in PM to calm redness, post-acne marks, and razor bumps.",
+    "avoid_if": "Known allergy to bee/propolis derivatives",
+    "product_url": "https://beminimalist.co/products/azelaic-acid-10",
+    "image_url": "/static/assets/products/minimalist-azelaic-10.svg"
+  },
+  {
+    "id": "minimalist-spf50",
+    "brand": "Minimalist",
+    "product_name": "SPF 50 PA++++ Multi-Vitamin Sunscreen",
+    "category": "Sunscreen",
+    "target_conditions": ["DARK SPOTS ON FACE", "FOREHEAD WRINKLES", "UNDER-EYE WRINKLES", "DULL SKIN", "DARK CIRCLES ON FACE"],
+    "suitable_skin_types": ["all", "oily", "dry", "combination", "normal"],
+    "key_ingredients": ["Uvinul T 150", "Avobenzone", "Vitamin A, B3, B5, E, F"],
+    "benefits": [
+      "Delivers broad-spectrum SPF 50 PA++++ protection against UVA/UVB photoaging",
+      "Prevents darkening of existing spots and protects collagen from UV breakdown",
+      "Nourishes skin with a lightweight multi-vitamin complex and zero white cast"
+    ],
+    "price_inr": 399,
+    "budget_tier": "budget",
+    "usage_tip": "Apply two finger-lengths every morning as the final step; reapply every 3 hours outdoors.",
+    "avoid_if": "None (no white cast)",
+    "product_url": "https://beminimalist.co/products/multi-vitamin-spf-50",
+    "image_url": "/static/assets/products/minimalist-spf50.jpg"
+  },
+  {
+    "id": "ordinary-glycolic-7",
+    "brand": "The Ordinary",
+    "product_name": "Glycolic Acid 7% Exfoliating Toner",
+    "category": "Treatment",
+    "target_conditions": ["ROUGH TEXTURE ON FACE", "DULL SKIN", "RAZOR BUMPS", "DARK SPOTS ON FACE"],
+    "suitable_skin_types": ["normal", "oily", "combination"],
+    "key_ingredients": ["Glycolic Acid (7% AHA)", "Tasmanian Pepperberry", "Aloe Vera"],
+    "benefits": [
+      "Resurfaces rough texture and boosts luminosity by sweeping away dull surface cells",
+      "Helps prevent ingrown hairs and smooths razor-bump-prone skin",
+      "Improves visible clarity and evens tone over consistent evening use"
+    ],
+    "price_inr": 1250,
+    "budget_tier": "mid",
+    "usage_tip": "Sweep with a cotton pad 2-3 evenings per week after cleansing; follow with moisturizer.",
+    "avoid_if": "Sensitive, rosacea-prone, or peeling skin",
+    "product_url": "https://theordinary.com/en-us/glycolic-acid-7-exfoliating-toner-100418.html",
+    "image_url": "/static/assets/products/ordinary-glycolic-7.svg"
+  },
+  {
+    "id": "laroche-anthelios-spf50",
+    "brand": "La Roche-Posay",
+    "product_name": "Anthelios UVMune 400 Invisible Fluid SPF50+",
+    "category": "Sunscreen",
+    "target_conditions": ["DARK SPOTS ON FACE", "FOREHEAD WRINKLES", "UNDER-EYE WRINKLES", "FACE REDNESS"],
+    "suitable_skin_types": ["all", "sensitive", "oily", "combination"],
+    "key_ingredients": ["Mexoryl 400", "Netlock Technology", "Thermal Spring Water"],
+    "benefits": [
+      "Shields against ultra-long UVA rays up to 400 nm to help prevent fine lines and spots",
+      "Ultra-lightweight invisible fluid resists sweat and water without stinging eyes",
+      "Calms sensitive, redness-prone skin with La Roche-Posay Thermal Spring Water"
+    ],
+    "price_inr": 2150,
+    "budget_tier": "premium",
+    "usage_tip": "Shake well and apply generously every morning before sun exposure.",
+    "avoid_if": "None",
+    "product_url": "https://www.laroche-posay.co.uk/en_GB/anthelios-uvmune-400-invisible-fluid-spf50-sun-cream-50ml/LRP_026.html",
+    "image_url": "/static/assets/products/laroche-anthelios-spf50.svg"
+  },
+  {
+    "id": "plum-niacinamide-gel",
+    "brand": "Plum",
+    "product_name": "2% Niacinamide & Rice Water Gel Cream",
+    "category": "Moisturizer",
+    "target_conditions": ["OILY SKIN", "LARGE PORES ON FACE", "SEBACEOUS FILAMENTS", "DULL SKIN"],
+    "suitable_skin_types": ["oily", "combination"],
+    "key_ingredients": ["Niacinamide (2%)", "Fermented Rice Water", "Cactus Water"],
+    "benefits": [
+      "Hydrates oily and combination skin with a breathable, non-greasy gel texture",
+      "Softens appearance of pores and keeps midday shine balanced",
+      "Brightens dull skin tone with amino-acid-rich Fermented Rice Water"
+    ],
+    "price_inr": 525,
+    "budget_tier": "budget",
+    "usage_tip": "Use AM and PM as a lightweight, non-greasy daily moisturizer.",
+    "avoid_if": "Very dry skin needing heavy occlusives",
+    "product_url": "https://plumgoodness.com/products/2-niacinamide-rice-water-daily-gel-cream",
+    "image_url": "/static/assets/products/plum-niacinamide-gel.svg"
+  }
+]

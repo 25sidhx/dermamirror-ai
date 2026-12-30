@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480" role="img" aria-label="The Ordinary Glycolic Acid 7% Exfoliating Toner">
+  <defs>
+    <linearGradient id="bg-gly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#EDE4D6"/>
+    </linearGradient>
+    <radialGradient id="shadow-gly" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B2A18" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3B2A18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="toner-liquid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C88A3B"/>
+      <stop offset="30%" stop-color="#E8B465"/>
+      <stop offset="70%" stop-color="#D99B48"/>
+      <stop offset="100%" stop-color="#B87A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#bg-gly)"/>
+  <ellipse cx="200" cy="426" rx="74" ry="15" fill="url(#shadow-gly)"/>
+  <!-- Pointed twist nozzle cap -->
+  <path d="M194 40 L206 40 L214 96 L186 96 Z" fill="#1E1E1E"/>
+  <rect x="180" y="94" width="40" height="24" rx="2" fill="#F2F2F0" stroke="#D8D6D0" stroke-width="1"/>
+  <rect x="172" y="118" width="56" height="16" rx="3" fill="#232323"/>
+  <!-- Tall cylindrical translucent bottle -->
+  <path d="M172 134 C150 140, 140 156, 140 176 L140 406 C140 416, 148 422, 158 422 L242 422 C252 422, 260 416, 260 406 L260 176 C260 156, 250 140, 228 134 Z" fill="url(#toner-liquid)" opacity="0.9"/>
+  <!-- Clear glass outer edge & liquid meniscus -->
+  <path d="M142 174 Q200 182 258 174" stroke="#FFF4DC" stroke-width="2" fill="none" opacity="0.55"/>
+  <path d="M150 162 L150 406" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+  <!-- Clinical Ordinary white wrap label -->
+  <rect x="142" y="200" width="116" height="190" fill="#FBFBF9"/>
+  <text x="200" y="222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" letter-spacing="1.6" fill="#4A4A4A">CLINICAL FORMULATIONS</text>
+  <text x="200" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="bold" fill="#181818">The Ordinary.</text>
+  <line x1="158" y1="258" x2="242" y2="258" stroke="#DEDBD5" stroke-width="1"/>
+  <text x="200" y="282" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#181818">Glycolic Acid 7%</text>
+  <text x="200" y="299" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#444444">Exfoliating Toner</text>
+  <rect x="164" y="314" width="72" height="18" rx="2" fill="#F3E5CF"/>
+  <text x="200" y="326" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#8D581B">pH ~3.6 AHA</text>
+  <text x="200" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#666666">Tasmanian Pepperberry</text>
+  <text x="200" y="364" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#666666">+ Aloe Vera</text>
+  <text x="200" y="382" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8" letter-spacing="0.8" fill="#777777">240 ml / 8 fl oz</text>
+</svg>

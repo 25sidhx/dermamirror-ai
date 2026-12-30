@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DermaMirror AI — Smart Skin Mirror</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F1A17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='Georgia, serif' fill='%23FAF7F2'%3EDM%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/tokens.css?v=2" />
+  <link rel="stylesheet" href="/static/css/screens.css?v=4" />
+</head>
+<body data-screen="initial">
+  <header class="topbar" id="appHeader">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">DM</div>
+      <div class="brand-meta">
+        <span class="brand-name serif">DermaMirror AI</span>
+        <span class="brand-tag">Smart Skin Mirror</span>
+      </div>
+    </div>
+    <div class="status-group">
+      <span id="camStatusPill" class="pill warn" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">Camera Checking</span>
+      </span>
+      <span id="sysStatusPill" class="pill warn" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">Checking Engine</span>
+      </span>
+    </div>
+  </header>
+
+  <main id="appRoot" class="app-root" tabindex="-1"></main>
+
+  <script type="module" src="/static/js/app.js?v=4"></script>
+</body>
+</html>
