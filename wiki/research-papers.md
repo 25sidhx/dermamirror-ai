@@ -14,8 +14,8 @@ This document curates 8 citable research papers across the three core technical 
 
 ### Paper 1: Cutaneous Colorimetry Methodology (CIE $L^*a^*b^*$ & $\text{ITA}^\circ$)
 - **Title:** Research Techniques Made Simple: Cutaneous Colorimetry: A Reliable Technique for Objective Skin Color Measurement
-- **Authors / Year / Venue:** A. Chien et al. (2020), *Journal of Investigative Dermatology* (PMCID: `PMC8049083`)
-- **URL:** https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8049083/
+- **Authors / Year / Venue:** Bao Chau K. Ly, Ethan B. Dyer, Jessica L. Feig, Anna L. Chien, & Sandra Del Bino (2020), *Journal of Investigative Dermatology* (`PMID: 31864431`, PMCID: `PMC8049083`, DOI: `10.1016/j.jid.2019.11.003`)
+- **URL:** https://pubmed.ncbi.nlm.nih.gov/31864431/ (PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC8049083/)
 - **Key Technique:** Establishes standardized tristimulus colorimetry using the CIE $L^*a^*b^*$ color space—where $L^*$ measures lightness, $a^*$ measures the green-to-red axis (erythema/inflammation), and $b^*$ measures the blue-to-yellow axis (pigmentation)—alongside Individual Typology Angle ($\text{ITA}^\circ$) formulas for objective skin tone classification.
 - **How We Apply It to DermaMirror AI:** Forms the mathematical foundation of our colorimetry preprocessing and skin-tone-aware baseline calibration, allowing DermaMirror AI to normalize redness and hyperpigmentation metrics across diverse Fitzpatrick/$\text{ITA}^\circ$ skin types without subjective bias.
 

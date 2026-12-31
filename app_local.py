@@ -250,8 +250,11 @@ async def analyze(
     )
     inference_ms = round((time.perf_counter() - t_inf) * 1000, 1)
 
+    target_conditions = [
+        c for c in overall_top if str(c.get("condition", "")).upper() != "HEALTHY SKIN"
+    ][:3]
     rec_bundle = recommender.recommend(
-        detected_conditions=overall_top[:3],
+        detected_conditions=target_conditions,
         skin_type=skin_type,
         budget_tier=budget_tier,
         safety_mode=safety_mode,
@@ -371,8 +374,13 @@ async def analyze_multiview(
         semantic_skin_mask=mv_result.get("front_semantic_mask"),
     )
 
+    target_conditions = [
+        c
+        for c in mv_result["overall_conditions"]
+        if str(c.get("condition", "")).upper() != "HEALTHY SKIN"
+    ][:3]
     rec_bundle = recommender.recommend(
-        detected_conditions=mv_result["overall_conditions"][:3],
+        detected_conditions=target_conditions,
         skin_type=skin_type,
         budget_tier=budget_tier,
         safety_mode=safety_mode,
@@ -545,8 +553,13 @@ async def analyze_multiview_stream_ndjson(
             ) + "\n"
 
             # Stage 8: Recommendations
+            target_conditions = [
+                c
+                for c in onnx_result["overall_conditions"]
+                if str(c.get("condition", "")).upper() != "HEALTHY SKIN"
+            ][:3]
             rec_bundle = await anyio.to_thread.run_sync(
-                _run_recommendations_stage, onnx_result["overall_conditions"][:3]
+                _run_recommendations_stage, target_conditions
             )
             yield json.dumps(
                 {
@@ -622,8 +635,13 @@ async def analyze_multiview_stream(
             front_mesh.overlay_polygons if front_mesh.face_detected else None,
             semantic_skin_mask=mv_result.get("front_semantic_mask"),
         )
+        target_conditions = [
+            c
+            for c in mv_result["overall_conditions"]
+            if str(c.get("condition", "")).upper() != "HEALTHY SKIN"
+        ][:3]
         rec_bundle = recommender.recommend(
-            detected_conditions=mv_result["overall_conditions"][:3],
+            detected_conditions=target_conditions,
             skin_type=skin_type,
             budget_tier=budget_tier,
             safety_mode=safety_mode,

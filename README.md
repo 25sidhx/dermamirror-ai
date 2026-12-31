@@ -1,20 +1,26 @@
 # DermaMirror AI
 
-**Local, privacy-first Smart Skin Mirror & skincare analysis kiosk** — built as an EXTC (Electronics & Telecommunication) final-year major project.
+> **⚠️ Educational & Research Prototype — NOT a Medical Device**
+>
+> DermaMirror AI is an open-source, experimental computer-vision and smart-mirror prototype released to the community under Apache-2.0. **It does not diagnose skin conditions, provide medical advice, or replace a dermatologist.** Output labels and scores are unvalidated educational estimates; product entries in `data/products.json` are static demo data.
 
-Runs **100% locally** with zero cloud image uploads: combines a calibrated multi-label **`ConvNeXt-Tiny`** classifier, **`SegFormer-B0`** 19-class semantic skin parsing, **MediaPipe 468-landmark** facial meshing, **true D65 CIE $L^*a^*b^*$ + $\text{ITA}^\circ$** colorimetry, a **Curated Apothecary Shelf** AM/PM skincare recommender, a **Rust (Axum + ONNX Runtime)** backend port, and a **4-part 3D-printable smart mirror enclosure** (`.STEP` / `.STL`).
+**Local, privacy-first Smart Skin Mirror prototype** — originally built as an EXTC (Electronics & Telecommunication) student project and now open-sourced for community iteration.
+
+Runs **100% locally** with zero cloud image uploads (external Google Fonts have been removed from `static/index.html`): combines a multi-label **`ConvNeXt-Tiny`** classifier, **`SegFormer-B0`** 19-class semantic skin parsing, **MediaPipe 468-landmark** facial meshing, **D65 CIE $L^*a^*b^*$ + $\text{ITA}^\circ$** colorimetry equations, a **Curated Apothecary Shelf** demo recommender, a partial **Rust (Axum + ONNX Runtime)** port, and an early-stage **3D-printable smart mirror CAD draft** (`.STEP` / `.STL`).
 
 ---
 
-## Measured Results (Verified)
+## Reported Results (Author Runs — Weights Not Included in Git)
 
-| Metric | Legacy `export.pkl` (ResNet-50) | New `ConvNeXt-Tiny` (`skin_multilabel.onnx`) |
+> **Reproducibility note:** `.onnx` / `.pt` model binaries are gitignored and `export.pkl` is an unfetched Git LFS pointer (`103 MB`). The metrics below come from the committed metadata file ([models/skin_multilabel_meta.json](models/skin_multilabel_meta.json)) and **cannot be re-run from a fresh clone** until weights are published via Releases / Hugging Face or retrained via the Colab notebook.
+
+| Metric | Legacy `export.pkl` (ResNet-50) | `ConvNeXt-Tiny` (`skin_multilabel_meta.json`) |
 |---|---|---|
-| **Architecture** | Single-label softmax (no healthy class) | **Multi-label sigmoid + `HEALTHY SKIN` class** |
-| **Calibration** | Uncalibrated softmax | **Temperature scaling (`T = 1.7959`)** — Val ECE `0.0263 → 0.0146`, Test ECE **`0.0124`** |
-| **Held-Out Test Metrics** | `51.36%` val acc (`error_rate=0.486`) | **Macro AUROC `0.9919` \| Macro F1 `0.9459`** |
-| **Inference Speed** | `228.1 ms` (`batch=4`, CPU INT8) | **`7.6 ms` warm CUDA FP32** (`290.6 ms` full pipeline on RTX 3050 6GB) |
-| **Semantic Skin Parsing** | Landmark polygons only | **`SegFormer-B0` 19-class ONNX** (`48.7 ms` CUDA; excludes hair, glasses, eyes, brows, lips, background) |
+| **Architecture** | Single-label softmax (no healthy class) | Multi-label sigmoid + `HEALTHY SKIN` class |
+| **Calibration** | Uncalibrated softmax | Temperature scaling (`T = 1.7959`) — Val ECE `0.0263 → 0.0146`, Test ECE `0.0124` (pooled) |
+| **Held-Out Test Metrics** | `51.36%` val acc (`error_rate=0.486`) | Macro AUROC `0.9919` \| Macro F1 `0.9459` |
+| **Inference Speed (Author RTX 3050 6GB)** | `228.1 ms` (`batch=4`, CPU INT8) | `7.6 ms` warm CUDA FP32 (`290.6 ms` full pipeline) |
+| **Semantic Skin Parsing** | Landmark polygons only | `SegFormer-B0` 19-class ONNX (`48.7 ms` CUDA; no separate beard class) |
 | **ONNX Parity** | — | `max_abs_diff = 1.43e-6` |
 
 ### Per-Class Held-Out Test Scores (`models/skin_multilabel_meta.json`)
@@ -26,7 +32,24 @@ Runs **100% locally** with zero cloud image uploads: combines a calibrated multi
 | `OILY SKIN` | `0.9962` | `0.9706` | `0.952` | `0.990` | `100 / 150` |
 | `DRY SKIN` | `0.9785` | `0.9043` | `0.966` | `0.850` | `100 / 150` |
 
-> **Honest note:** Benchmark scores reflect the deduplicated held-out test splits of `Neperl/skin-disease-acne-rosacea-normal` and `Prajantha/skintype2`. Live webcam/kiosk faces under varying room lighting experience domain shift and benefit from controlled `5600K` high-CRI illumination.
+---
+
+## Known Limitations (Honest Open-Source Status)
+
+Please read before deploying or building on this repo:
+
+1. **Datasets, splits & shortcut risk:** Training merges two **disjoint** partial-label datasets (`support_obs` is `367` for the first 3 classes and `150` for oily/dry — no test image has all 5 labels). Deduplication uses exact re-encoded JPEG byte SHA-256 (not perceptual hashing or subject-ID grouping), `combination` maps to both `oily=1` and `dry=1`, and `HEALTHY SKIN` AUROC `0.9999` strongly warrants a shortcut/leakage audit (e.g., Grad-CAM + external datasets). Exact Hugging Face dataset handles (`Neperl/skin-disease-acne-rosacea-normal`, `Prajantha/skintype2`) also need verification/pinning.
+2. **Calibration & heuristic scores:** `src/model_engine.py` blends `0.70 × CNN + 0.30 × CV heuristic priors` at runtime and does not apply the saved `thresholds` (`[0.25, 0.25, 0.725, 0.25, 0.625]`, 3 of which hit the `0.25` search floor). Extra UI scores (dark circles, wrinkles, pores, dull skin, etc.) are **heuristic estimates**, not trained CNN predictions.
+3. **Uncalibrated colorimetry & domain shift:** `src/cv_biomarkers.py` applies exact IEC 61966-2-1 sRGB → XYZ (D65) → CIE $L^*a^*b^*$ math, **but** consumer webcams have uncalibrated AWB/AE/tone-mapping with no ColorChecker 3×3 CCM. Expect noticeable color/$\text{ITA}^\circ$ drift under varying room light and across skin tones (especially South Asian / Fitzpatrick III–VI). Physical cross-polarization and controlled high-CRI (`Ra ≥ 95, R9 ≥ 90`) lighting are recommended for real hardware builds.
+4. **Rust backend is partial:** `rust/` provides Axum endpoints, ONNX CPU-only inference (`requested_cuda = false`), YCbCr face box heuristics, and 25 unit tests — it **does not** load MediaPipe 468-landmark face meshing or head-pose estimation (`mediapipe_mesh_ready` now truthfully returns `false`).
+5. **Hardware CAD is a draft, not ready to print:** `hardware/dermamirror_kiosk.py` (`254 × 448 × 56 mm`) has **no custom PCB, MCU firmware, LED driver, or sensors yet** and has known mechanical gaps before fabrication:
+   - `448 mm` height exceeds standard desktop FDM beds (`220–256 mm`) and needs split joints.
+   - The `216 × 342 × 8 mm` display pocket is smaller than typical bare 15.6″ IPS panels (e.g., `350.66 × 216.15–223.6 mm`).
+   - `camera_bracket` (`21 × 12.5 mm` RPi Cam 3 pattern) lacks mounting holes attaching it to the enclosure.
+   - The LED ring channel (`1.5 mm` diffuser clearance) needs a deeper mixing cavity and wire pass-through hole.
+   - Rear cavity clearance and side-only ventilation are insufficient for a Raspberry Pi 5 + Active Cooler under sustained load.
+6. **Platform assumptions:** Several helper scripts (`tests/conftest.py`, `rust/src/main.rs`) assume Windows paths (`.venv/Scripts/python.exe`, `onnxruntime.dll`), and no real Raspberry Pi 5 CPU/thermal benchmarks have been measured yet.
+7. **Docs lag code:** `docs/04-technical-evaluation-and-architecture.md` describes aspirational ideas (`EasyPortrait`, `MobileNetV4`, `Tsumura ICA`, `Mondrian Conformal`, `sqlcipher3`) that are not implemented in `src/`.
 
 ---
 
@@ -35,24 +58,20 @@ Runs **100% locally** with zero cloud image uploads: combines a calibrated multi
 ```mermaid
 flowchart LR
   CAM["Camera / 3-Angle Scan<br/>(Front, Left, Right)"] --> MESH["MediaPipe 468-pt Mesh<br/>+ SegFormer-B0 Skin Mask"]
-  MESH --> BIO["True D65 CIE L*a*b*<br/>+ ITA° + DRM Glare Sep."]
-  MESH --> CNN["ConvNeXt-Tiny ONNX<br/>(Calibrated Multi-Label)"]
-  BIO --> FUSE["Hybrid Fusion +<br/>Plain-English Summary"]
+  MESH --> BIO["D65 CIE L*a*b*<br/>+ ITA° + Specular Heuristic"]
+  MESH --> CNN["ConvNeXt-Tiny ONNX<br/>(Multi-Label Sigmoid)"]
+  BIO --> FUSE["Heuristic Blend +<br/>Plain-English Summary"]
   CNN --> FUSE
-  FUSE --> REC["AM/PM Apothecary Shelf<br/>+ Conflict Notes + QR"]
+  FUSE --> REC["Demo AM/PM Shelf<br/>+ Conflict Notes + QR"]
 ```
 
 ---
 
 ## Key Features
-- **Scan-First 5-Screen UI (`static/`):** Initial mirror → Guided 3-angle capture → Real streaming progress → Results (Before/After slider with `Zones` / `Redness` / `Oiliness` / `Skin Mask`, plain-English summary, CIE $L^*a^*b^*$ zone stats) → **Curated Apothecary Shelf** AM/PM routine with night-mode transition, live filters, and QR codes.
-- **Physics-Based Biomarkers (`src/cv_biomarkers.py`):** Exact sRGB → linear RGB → XYZ (D65) → CIE $L^*a^*b^*$, Chardon phototype ($\text{ITA}^\circ$), and Dichromatic Reflection Model specular glare separation (no Gray-World WB applied on pure skin pixels, avoiding $a^*/b^*$ neutralization).
-- **Rust Backend Port (`rust/`):** Axum + Tokio + `ort` rewrite with **25/25 passing unit tests** and verified REST/JSON contract parity (`GET /api/health`, `/api/products`, `POST /api/recommend`, `/api/analyze`, `/api/analyze-multiview`, SSE/NDJSON streaming).
-- **3D Wall-Mounted Smart Mirror Enclosure (`hardware/`):** Parametric `Build123d` / OpenCASCADE 4-part assembly (`254 × 448 × 56 mm`, **0 collisions**, `is_valid_brep: True`):
-  - `rear_housing` — `4 mm` walls, 6 side cooling slots, bottom USB-C/IO slot, **Raspberry Pi 5 standoffs (`58 × 49 mm`)**, **VESA `75 × 75 mm`** mount pad
-  - `front_bezel` — recessed `15.6"` portrait two-way mirror pocket, `Ø24 mm` optical camera bore, `Ø72 / Ø46 mm` LED ring-light collar
-  - `led_diffuser` — `3 mm` frosted opal acrylic diffuser ring
-  - `camera_bracket` — `38 × 30 × 4 mm` carrier (`4 × M2` pattern)
+- **Scan-First 5-Screen UI (`static/`):** Initial mirror → Guided 3-angle capture → Streaming progress → Results (Before/After slider with `Zones` / `Redness` / `Oiliness` / `Skin Mask`, plain-English summary, CIE $L^*a^*b^*$ zone stats) → **Curated Apothecary Shelf** demo routine with night-mode transition, live filters, and QR codes.
+- **Physics-Inspired Biomarkers (`src/cv_biomarkers.py`):** Exact sRGB → linear RGB → XYZ (D65) → CIE $L^*a^*b^*$, Chardon phototype ($\text{ITA}^\circ$), and fast specular-glare thresholding heuristic.
+- **Partial Rust Backend Port (`rust/`):** Axum + Tokio + `ort` CPU EP port with 25 unit tests and JSON contract scaffolding.
+- **Draft 3D Smart Mirror Enclosure (`hardware/`):** Parametric `Build123d` 4-part CAD draft (`rear_housing`, `front_bezel`, `led_diffuser`, `camera_bracket`) — see Known Limitations before printing.
 
 ---
 
@@ -65,7 +84,7 @@ python -m venv .venv
 pip install -r requirements-local.txt
 python app_local.py
 ```
-Open `http://localhost:8000`.
+Open `http://localhost:8000`. *(Place trained `skin_multilabel.onnx` and optional `segformer_b0_face_parsing.onnx` inside `models/` first.)*
 
 ### 2. Rust Server (`rust/`)
 ```powershell
@@ -73,7 +92,7 @@ cd rust
 $env:PORT = "8000"
 cargo run --release
 ```
-*(Uses `ort` `load-dynamic` against `onnxruntime.dll`; runs on CPU EP on `x86_64-pc-windows-gnu`.)*
+*(Uses `ort` `load-dynamic` against `onnxruntime.dll`; runs CPU EP on `x86_64-pc-windows-gnu`.)*
 
 ### 3. Train Your Own Model (Free Google Colab T4)
 Upload [notebooks/train_dermamirror_multilabel_colab.ipynb](notebooks/train_dermamirror_multilabel_colab.ipynb) to Google Colab → **Runtime → T4 GPU → Run all**. Download the exported `skin_multilabel.onnx` and `skin_multilabel_meta.json` into `models/`.
@@ -82,18 +101,24 @@ Upload [notebooks/train_dermamirror_multilabel_colab.ipynb](notebooks/train_derm
 
 ## Repository Layout
 ```
-├── app_local.py              # FastAPI server (CUDA ONNX + SegFormer-B0 + SSE/NDJSON)
+├── app_local.py              # FastAPI server (ONNX + SegFormer-B0 + NDJSON/SSE)
 ├── src/                      # Python CV, MediaPipe mesh, parser, model & recommender
-├── rust/                     # Axum + ort Rust rewrite (25/25 unit tests)
-├── static/                   # 5-screen luxury editorial frontend (HTML/CSS/JS)
-├── hardware/                 # 3D CAD (.step, .stl, .py, .svg, section renders)
+├── rust/                     # Partial Axum + ort Rust port (25 unit tests)
+├── static/                   # 5-screen offline frontend (HTML/CSS/JS)
+├── hardware/                 # Draft 3D CAD (.step, .stl, .py, .svg, section renders)
 ├── models/                   # labels.json, skin_multilabel_meta.json (ONNX gitignored)
 ├── notebooks/                # Colab T4 multi-label training notebook
 ├── scripts/                  # Data prep, training, ONNX export & quantization
-├── data/products.json        # 15 curated skincare products with INR pricing
-├── docs/                     # Architecture analysis & ranked improvement roadmap
-└── tests/                    # Smoke / E2E test harness
+├── data/products.json        # 15 static demo skincare products with INR pricing
+├── docs/                     # Architecture notes & improvement roadmap
+├── wiki/                     # Literature notes
+├── tests/                    # Smoke / E2E test harness (Windows-oriented)
+├── CONTRIBUTING.md           # Ground rules & Good First Issues roadmap
+└── LICENSE                   # Apache-2.0
 ```
 
+## Contributing
+Contributions are welcome — especially on the hardware/PCB design, CAD fixes, clean perceptual-dedup datasets, ColorChecker calibration, and Linux/RPi benchmarks. See [CONTRIBUTING.md](CONTRIBUTING.md) for the roadmap and ground rules.
+
 ## License
-Apache-2.0
+[Apache-2.0](LICENSE)

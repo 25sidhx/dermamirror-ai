@@ -92,7 +92,8 @@ def bgr_to_cie_lab(bgr: np.ndarray) -> np.ndarray:
 
 def compute_ita_angle(l_mean: float, b_mean: float) -> Tuple[float, str]:
     """Compute Individual Typology Angle (ITA deg) and Chardon phototype tier."""
-    denom = b_mean if abs(b_mean) > 1e-3 else (1e-3 if b_mean >= 0 else -1e-3)
+    # Clamp b* to a positive floor so a blue cast (b* < 0) does not wrap arctan to "Dark".
+    denom = max(float(b_mean), 1e-3)
     ita = float(np.degrees(np.arctan((l_mean - 50.0) / denom)))
     if ita > 55.0:
         tier = "Very Light"

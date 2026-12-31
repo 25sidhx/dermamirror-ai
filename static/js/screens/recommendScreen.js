@@ -2,8 +2,29 @@ import { fetchRecommendations } from "../api.js";
 
 const CATEGORIES = ["All", "Cleanser", "Treatment", "Serum", "Eye Care", "Moisturizer", "Sunscreen"];
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeUrl(value, allowDataImage = false) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return "#";
+  if (allowDataImage && /^data:image\/(?:png|jpeg|jpg|webp|svg\+xml);base64,/i.test(raw)) {
+    return raw;
+  }
+  if (/^\/(?!\/)/.test(raw) || /^https?:\/\//i.test(raw)) {
+    return raw;
+  }
+  return "#";
+}
+
 function bottleFallbackHtml(cat) {
-  const label = String(cat || "CARE").toUpperCase().slice(0, 8);
+  const label = escapeHtml(String(cat || "CARE").toUpperCase().slice(0, 8));
   return `<svg viewBox="0 0 80 80" width="64" height="64" fill="none" stroke="#8C7A6B" stroke-width="1.3">
     <rect x="26" y="24" width="28" height="44" rx="6" fill="#FAF7F2" stroke="#B7A896"/>
     <rect x="33" y="14" width="14" height="10" rx="2" fill="#E8DFD3" stroke="#B7A896"/>
@@ -139,7 +160,7 @@ export function mount(container, appContext) {
     if (notes.length) {
       conflictsEl.hidden = false;
       conflictsEl.innerHTML = notes
-        .map((n) => `<div class="pill warn" style="border-radius:12px;padding:10px 14px;">⚠ ${n}</div>`)
+        .map((n) => `<div class="pill warn" style="border-radius:12px;padding:10px 14px;">⚠ ${escapeHtml(n)}</div>`)
         .join("");
     } else {
       conflictsEl.hidden = true;
@@ -158,39 +179,47 @@ export function mount(container, appContext) {
       ? entries
           .map(([step, p], i) => {
             const fallback = bottleFallbackHtml(p.category || step);
+            const imgUrl = p.image_url ? escapeHtml(safeUrl(p.image_url, true)) : "";
+            const prodUrl = escapeHtml(safeUrl(p.product_url, false));
+            const brand = escapeHtml(p.brand);
+            const prodName = escapeHtml(p.product_name);
+            const priceInr = escapeHtml(p.price_inr);
+            const stepLabel = escapeHtml(step);
+            const usageTip = escapeHtml(p.usage_tip || "");
+            const qrUri = p.qr_data_uri ? escapeHtml(safeUrl(p.qr_data_uri, true)) : "";
             const photo = p.image_url
-              ? `<img src="${p.image_url}" alt="${p.brand} ${p.product_name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><div style="display:none;place-items:center;">${fallback}</div>`
+              ? `<img src="${imgUrl}" alt="${brand} ${prodName}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><div style="display:none;place-items:center;">${fallback}</div>`
               : fallback;
             const actives = (p.key_ingredients || []).slice(0, 2);
             return `
               <article class="dm-shelf-card dm-routine-step" style="animation-delay:${i * 70}ms;">
                 <div class="dm-stack" style="gap:10px;">
                   <div class="dm-row-between" style="gap:6px;">
-                    <span class="dm-step-lbl">0${i + 1} · ${step}</span>
+                    <span class="dm-step-lbl">0${i + 1} · ${stepLabel}</span>
                     <span class="pill ${p.is_essential ? "dm-pill-dark" : ""}" style="font-size:0.64rem;padding:2px 8px;">
                       ${p.is_essential ? "Essential" : "Optional"}
                     </span>
                   </div>
                   <div class="dm-shelf-photo">${photo}</div>
                   <div>
-                    <div class="dm-step-lbl">${p.brand}</div>
+                    <div class="dm-step-lbl">${brand}</div>
                     <div class="dm-row-between" style="align-items:baseline;gap:8px;margin-top:2px;">
-                      <h3 class="serif dm-shelf-name">${p.product_name}</h3>
-                      <span class="mono dm-shelf-price">₹${p.price_inr}</span>
+                      <h3 class="serif dm-shelf-name">${prodName}</h3>
+                      <span class="mono dm-shelf-price">₹${priceInr}</span>
                     </div>
                   </div>
                   ${
                     actives.length
                       ? `<div class="dm-shelf-actives">
-                          ${actives.map((ing) => `<span class="pill dm-active-pill">${ing}</span>`).join("")}
+                          ${actives.map((ing) => `<span class="pill dm-active-pill">${escapeHtml(ing)}</span>`).join("")}
                         </div>`
                       : ""
                   }
-                  <p class="dm-routine-tip">${p.usage_tip || ""}</p>
+                  <p class="dm-routine-tip">${usageTip}</p>
                 </div>
                 <div class="dm-shelf-foot">
-                  <a class="dm-prod-link" href="${p.product_url}" target="_blank" rel="noopener">View →</a>
-                  ${p.qr_data_uri ? `<img class="dm-qr-sm" src="${p.qr_data_uri}" alt="QR Code for ${p.product_name}" />` : ""}
+                  <a class="dm-prod-link" href="${prodUrl}" target="_blank" rel="noopener">View →</a>
+                  ${p.qr_data_uri ? `<img class="dm-qr-sm" src="${qrUri}" alt="QR Code for ${prodName}" />` : ""}
                 </div>
               </article>
             `;
@@ -205,43 +234,52 @@ export function mount(container, appContext) {
       ? recs
           .map((p) => {
             const fallback = bottleFallbackHtml(p.category);
+            const imgUrl = p.image_url ? escapeHtml(safeUrl(p.image_url, true)) : "";
+            const prodUrl = escapeHtml(safeUrl(p.product_url, false));
+            const brand = escapeHtml(p.brand);
+            const prodName = escapeHtml(p.product_name);
+            const category = escapeHtml(p.category);
+            const routineTime = escapeHtml(p.routine_time || "AM & PM");
+            const priceInr = escapeHtml(p.price_inr);
+            const usageTip = escapeHtml(p.usage_tip || "");
+            const qrUri = p.qr_data_uri ? escapeHtml(safeUrl(p.qr_data_uri, true)) : "";
             const photo = p.image_url
-              ? `<img src="${p.image_url}" alt="${p.brand} ${p.product_name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><div style="display:none;place-items:center;">${fallback}</div>`
+              ? `<img src="${imgUrl}" alt="${brand} ${prodName}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><div style="display:none;place-items:center;">${fallback}</div>`
               : fallback;
             const benefits = Array.isArray(p.benefits) && p.benefits.length
-              ? p.benefits.join(" · ")
-              : p.why_recommended || "";
+              ? escapeHtml(p.benefits.join(" · "))
+              : escapeHtml(p.why_recommended || "");
             return `
               <article class="dm-prod-card">
                 <div class="dm-stack" style="gap:12px;">
                   <div class="dm-row-between" style="gap:6px;">
-                    <span class="dm-step-lbl">${p.category}</span>
+                    <span class="dm-step-lbl">${category}</span>
                     <div style="display:flex;gap:5px;">
                       <span class="pill ${p.is_essential ? "dm-pill-dark" : ""}">${p.is_essential ? "Essential" : "Optional"}</span>
-                      <span class="pill">${p.routine_time || "AM & PM"}</span>
+                      <span class="pill">${routineTime}</span>
                     </div>
                   </div>
                   <div class="dm-prod-photo">${photo}</div>
                   <div>
-                    <div class="dm-step-lbl">${p.brand}</div>
+                    <div class="dm-step-lbl">${brand}</div>
                     <div class="dm-row-between" style="align-items:baseline;gap:8px;margin-top:2px;">
-                      <h3 class="serif dm-prod-name">${p.product_name}</h3>
-                      <span class="mono" style="font-size:0.86rem;font-weight:600;flex-shrink:0;">₹${p.price_inr}</span>
+                      <h3 class="serif dm-prod-name">${prodName}</h3>
+                      <span class="mono" style="font-size:0.86rem;font-weight:600;flex-shrink:0;">₹${priceInr}</span>
                     </div>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:5px;">
                     ${(p.key_ingredients || [])
-                      .map((ing) => `<span class="pill" style="background:var(--bg);">${ing}</span>`)
+                      .map((ing) => `<span class="pill" style="background:var(--bg);">${escapeHtml(ing)}</span>`)
                       .join("")}
                   </div>
                   <div class="dm-prod-copy">
                     <div><strong>Benefits:</strong> ${benefits}</div>
-                    <div><strong>How to use:</strong> ${p.usage_tip || ""}</div>
+                    <div><strong>How to use:</strong> ${usageTip}</div>
                   </div>
                 </div>
                 <div class="dm-prod-foot">
-                  <a class="dm-prod-link" href="${p.product_url}" target="_blank" rel="noopener">View Product →</a>
-                  ${p.qr_data_uri ? `<img class="dm-qr" src="${p.qr_data_uri}" alt="QR Code for ${p.product_name}" />` : ""}
+                  <a class="dm-prod-link" href="${prodUrl}" target="_blank" rel="noopener">View Product →</a>
+                  ${p.qr_data_uri ? `<img class="dm-qr" src="${qrUri}" alt="QR Code for ${prodName}" />` : ""}
                 </div>
               </article>
             `;
@@ -307,7 +345,7 @@ export function mount(container, appContext) {
     } catch (err) {
       if (!err?.isAborted) {
         container.querySelector("#dmProdGrid").innerHTML =
-          `<div class="dm-muted-note">Could not refresh recommendations: ${err.message}</div>`;
+          `<div class="dm-muted-note">Could not refresh recommendations: ${escapeHtml(err.message)}</div>`;
       }
     }
   }
