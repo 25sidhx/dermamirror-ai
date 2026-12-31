@@ -92,7 +92,6 @@ impl AppState {
         let ml_exists = self.models_dir.join("skin_multilabel.onnx").exists()
             && self.models_dir.join("skin_multilabel_meta.json").exists();
         let onnx_exists = ml_exists || int8_exists || fp32_exists;
-        let mesh_exists = self.models_dir.join("face_landmarker.task").exists();
         let parser_exists = self
             .models_dir
             .join("segformer_b0_face_parsing.onnx")
@@ -129,7 +128,8 @@ impl AppState {
             "model_mode": model_mode,
             "model_precision": precision,
             "execution_provider": provider,
-            "mediapipe_mesh_ready": mesh_exists,
+            // Rust backend does not load MediaPipe FaceLandmarker yet
+            "mediapipe_mesh_ready": false,
             "skin_parser_ready": parser_exists,
             "product_count": self.recommender.products.len(),
         })

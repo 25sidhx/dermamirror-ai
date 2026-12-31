@@ -49,6 +49,7 @@ class SkincareRecommender:
         condition_weights: Dict[str, float] = {
             item["condition"]: float(item["confidence"])
             for item in detected_conditions
+            if str(item.get("condition", "")).upper() != "HEALTHY SKIN"
         }
 
         scored: List[dict] = []

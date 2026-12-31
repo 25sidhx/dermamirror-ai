@@ -198,13 +198,8 @@ pub fn apply_gray_world_wb(rgb: &RgbImage, mask: Option<&GrayImage>) -> RgbImage
 
 /// Compute Individual Typology Angle (ITA deg) and Chardon phototype tier.
 pub fn compute_ita_angle(l_mean: f64, b_mean: f64) -> (f64, &'static str) {
-    let denom = if b_mean.abs() > 1e-3 {
-        b_mean
-    } else if b_mean >= 0.0 {
-        1e-3
-    } else {
-        -1e-3
-    };
+    // Clamp b* to a positive floor so a blue cast (b* < 0) does not wrap atan to "Dark".
+    let denom = b_mean.max(1e-3);
     let ita = ((l_mean - 50.0) / denom).atan().to_degrees();
     let tier = if ita > 55.0 {
         "Very Light"

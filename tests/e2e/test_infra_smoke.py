@@ -239,7 +239,7 @@ def test_multiview_analysis_smoke(api_client: httpx.Client) -> None:
     assert len(payload["overall_conditions"]) > 0
     assert len(payload["face_profile"]["region_measurements"]) == 5
     assert len(payload["face_profile"]["symmetry"]) >= 5
-    assert len(payload["visual_maps"]) == 4
+    assert len(payload["visual_maps"]) == 5
 
 
 @pytest.mark.smoke
