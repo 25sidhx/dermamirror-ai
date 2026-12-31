@@ -18,8 +18,8 @@ Thanks for helping improve **DermaMirror AI**! This project is released to the c
 - [ ] **Open-source KiCad PCB & illumination:** Design a 2-layer carrier PCB with `ESP32`/`STM32`, analog-dimmed constant-current LED driver (`AL8860`/`LM3409`) for flicker-free CRI 95+ / R9 ≥ 90 illumination, `AS7341` spectral sensor, `VL53L5CX` ToF distance gate, and dual-mode cross-polarized/unpolarized switching.
 
 ### ML, Colorimetry & Fairness (`scripts/`, `src/`)
-- [ ] **Publish reproducible ONNX weights:** Host `skin_multilabel.onnx` and `segformer_b0_face_parsing.onnx` on GitHub Releases / Hugging Face with a download script and SHA-256 verification; clean up the legacy LFS pointer `export.pkl`.
-- [ ] **Fix dataset provenance & deduplication:** Verify/pin exact Hugging Face URLs and licenses; replace exact-byte SHA-256 dedup in `scripts/prepare_multilabel_data.py` with perceptual hashing (`phash`/`dhash`) and subject-level splitting.
+- [ ] **Publish `skin_multilabel.onnx`:** Attach `skin_multilabel.onnx` to the GitHub Release (with SHA-256 hash) and clean up the legacy LFS pointer `export.pkl`. (`scripts/download_models.py` already fetches upstream `segformer_b0.onnx`.)
+- [ ] **Audit dataset licenses & deduplication:** URLs/SHAs are pinned in `README.md`, but both datasets declare `license: None`; verify reuse terms and replace exact-byte SHA-256 dedup in `scripts/prepare_multilabel_data.py` with perceptual hashing (`phash`/`dhash`) and subject-level splitting.
 - [ ] **Audit calibration & heuristics:** Run ablations comparing CNN-only vs. blended `0.70/0.30` priors, use calibrated `thresholds` cleanly (instead of leaving them unused), and evaluate `EfficientNet-B0` / `MobileNetV3/V4` baselines on identical splits.
 - [ ] **ColorChecker calibration pipeline:** Add optional `RAW12` / locked-WB capture and a 3×3 Color Correction Matrix (`ΔE₀₀` evaluation script) so colorimetry is actually grounded under controlled illumination.
 - [ ] **Diverse skin-tone testing:** Evaluate fairness and segmentation (including beards/glasses) across Fitzpatrick I–VI, especially South Asian skin types III–V.

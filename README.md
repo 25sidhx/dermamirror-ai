@@ -38,7 +38,7 @@ Runs **100% locally** with zero cloud image uploads (external Google Fonts have 
 
 Please read before deploying or building on this repo:
 
-1. **Datasets, splits & shortcut risk:** Training merges two **disjoint** partial-label datasets (`support_obs` is `367` for the first 3 classes and `150` for oily/dry — no test image has all 5 labels). Deduplication uses exact re-encoded JPEG byte SHA-256 (not perceptual hashing or subject-ID grouping), `combination` maps to both `oily=1` and `dry=1`, and `HEALTHY SKIN` AUROC `0.9999` strongly warrants a shortcut/leakage audit (e.g., Grad-CAM + external datasets). Exact Hugging Face dataset handles (`Neperl/skin-disease-acne-rosacea-normal`, `Prajantha/skintype2`) also need verification/pinning.
+1. **Datasets, splits & shortcut risk:** Training merges two **disjoint** partial-label datasets (`support_obs` is `367` for the first 3 classes and `150` for oily/dry — no test image has all 5 labels). Deduplication uses exact re-encoded JPEG byte SHA-256 (not perceptual hashing or subject-ID grouping), `combination` maps to both `oily=1` and `dry=1`, and `HEALTHY SKIN` AUROC `0.9999` strongly warrants a shortcut/leakage audit (e.g., Grad-CAM + external datasets). Both Hugging Face datasets are live (verified Dec 2026) but declare **no license** (`license: None`) — see **Datasets & Third-Party Model Licenses** below.
 2. **Calibration & heuristic scores:** `src/model_engine.py` blends `0.70 × CNN + 0.30 × CV heuristic priors` at runtime and does not apply the saved `thresholds` (`[0.25, 0.25, 0.725, 0.25, 0.625]`, 3 of which hit the `0.25` search floor). Extra UI scores (dark circles, wrinkles, pores, dull skin, etc.) are **heuristic estimates**, not trained CNN predictions.
 3. **Uncalibrated colorimetry & domain shift:** `src/cv_biomarkers.py` applies exact IEC 61966-2-1 sRGB → XYZ (D65) → CIE $L^*a^*b^*$ math, **but** consumer webcams have uncalibrated AWB/AE/tone-mapping with no ColorChecker 3×3 CCM. Expect noticeable color/$\text{ITA}^\circ$ drift under varying room light and across skin tones (especially South Asian / Fitzpatrick III–VI). Physical cross-polarization and controlled high-CRI (`Ra ≥ 95, R9 ≥ 90`) lighting are recommended for real hardware builds.
 4. **Rust backend is partial:** `rust/` provides Axum endpoints, ONNX CPU-only inference (`requested_cuda = false`), YCbCr face box heuristics, and 25 unit tests — it **does not** load MediaPipe 468-landmark face meshing or head-pose estimation (`mediapipe_mesh_ready` now truthfully returns `false`).
@@ -96,6 +96,27 @@ cargo run --release
 
 ### 3. Train Your Own Model (Free Google Colab T4)
 Upload [notebooks/train_dermamirror_multilabel_colab.ipynb](notebooks/train_dermamirror_multilabel_colab.ipynb) to Google Colab → **Runtime → T4 GPU → Run all**. Download the exported `skin_multilabel.onnx` and `skin_multilabel_meta.json` into `models/`.
+
+### 4. Fetch Optional Face-Parsing Weights (`SegFormer-B0`)
+```bash
+python scripts/download_models.py
+```
+This downloads `segformer_b0.onnx` (`15.7 MB`) directly from upstream [`yakhyo/face-parsing`](https://github.com/yakhyo/face-parsing/releases/tag/weights) into `models/segformer_b0_face_parsing.onnx` (and prints its license notice).
+
+---
+
+## Datasets & Third-Party Model Licenses
+
+### Training Datasets (Verified Live, Dec 2026)
+| Dataset | Files | Pinned Revision (SHA) | Last Modified | License |
+|---|---:|---|---|---|
+| [Neperl/skin-disease-acne-rosacea-normal](https://huggingface.co/datasets/Neperl/skin-disease-acne-rosacea-normal) | 2,440 | `5455eac047bdb07f2248d6c8cc5c191c357712bc` | `2026-07-10` | Unspecified (`None`) |
+| [Prajantha/skintype2](https://huggingface.co/datasets/Prajantha/skintype2) | 901 | `c63944e6ec8a9a1fa2f586cb50d8b52b6ce28a63` | `2026-06-28` | Unspecified (`None`) |
+
+### Model Weights (Separate From Repo Apache-2.0 License)
+- **`models/skin_multilabel.onnx`** *(not in git)* — Attach to the GitHub Release (once uploaded by the author) or regenerate via the Colab notebook.
+- **`models/segformer_b0_face_parsing.onnx`** *(optional)* — Download from [`yakhyo/face-parsing` releases (`segformer_b0.onnx`, 15.7 MB)](https://github.com/yakhyo/face-parsing/releases/download/weights/segformer_b0.onnx) via `python scripts/download_models.py`. **License note:** Trained on CelebAMask-HQ and NVIDIA MiT weights (**non-commercial research only** — NOT covered by Apache-2.0).
+- **`models/face_landmarker.task`** — Included in repo (`3.6 MB`, MediaPipe).
 
 ---
 
